@@ -1,0 +1,14 @@
+package com.example.jobtrackerservice.repository;
+
+import com.example.jobtrackerservice.entity.JobStatusHistory;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface JobStatusHistoryRepository extends JpaRepository<JobStatusHistory, Long> {
+
+    List<JobStatusHistory> findByJobIdOrderByChangedAtDesc(Long jobId);
+}
+
