@@ -1,0 +1,180 @@
+{
+  "info": {
+    "_postman_id": "0f7bf5fd-6d6d-4ec6-997f-958f0c8d33b2",
+    "name": "Job Tracker Service - Interview Schedule APIs",
+    "description": "Import this collection into Postman to call the InterviewScheduleController endpoints. Set `baseUrl`, `jobId`, and `interviewId` in the collection variables as needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Interview Schedules",
+      "item": [
+        {
+          "name": "Create interview schedule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interviewDateTime\": \"2026-06-25T10:30:00\",\n  \"interviewType\": \"TECHNICAL_ROUND\",\n  \"notes\": \"Technical discussion with backend engineering team.\",\n  \"reminderEnabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/interviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "interviews"
+              ]
+            },
+            "description": "Creates a new interview schedule for an existing job.\n\nEndpoint: `POST /api/jobs/{jobId}/interviews`\n\nRequired body fields: `interviewDateTime`, `interviewType`.\n\nValid `interviewType` values: `HR_ROUND`, `TECHNICAL_ROUND`, `MANAGERIAL_ROUND`, `CLIENT_ROUND`, `FINAL_ROUND`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('interviewId', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get interviews for job",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/interviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "interviews"
+              ]
+            },
+            "description": "Retrieves all interview schedules for a specific job.\n\nEndpoint: `GET /api/jobs/{jobId}/interviews`."
+          },
+          "response": []
+        },
+        {
+          "name": "Get interview by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/{{interviewId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "interviews",
+                "{{interviewId}}"
+              ]
+            },
+            "description": "Retrieves one interview schedule by ID.\n\nEndpoint: `GET /api/interviews/{id}`."
+          },
+          "response": []
+        },
+        {
+          "name": "Update interview schedule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interviewDateTime\": \"2026-06-26T14:00:00\",\n  \"interviewType\": \"FINAL_ROUND\",\n  \"notes\": \"Final round with hiring manager.\",\n  \"reminderEnabled\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/{{interviewId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "interviews",
+                "{{interviewId}}"
+              ]
+            },
+            "description": "Updates an existing interview schedule.\n\nEndpoint: `PUT /api/interviews/{id}`\n\nRequired body fields: `interviewDateTime`, `interviewType`.\n\nValid `interviewType` values: `HR_ROUND`, `TECHNICAL_ROUND`, `MANAGERIAL_ROUND`, `CLIENT_ROUND`, `FINAL_ROUND`."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete interview schedule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/{{interviewId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "interviews",
+                "{{interviewId}}"
+              ]
+            },
+            "description": "Deletes an interview schedule.\n\nEndpoint: `DELETE /api/interviews/{id}`."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "interviewId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}

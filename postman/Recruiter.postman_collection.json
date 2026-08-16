@@ -1,0 +1,152 @@
+{
+  "info": {
+    "_postman_id": "7044e021-b3a6-4a5e-bb60-ad704f67c7e8",
+    "name": "Job Tracker Service - Recruiter APIs",
+    "description": "Import this collection into Postman to call the RecruiterController endpoints. Set `baseUrl` and `jobId` in the collection variables as needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Recruiters",
+      "item": [
+        {
+          "name": "Create recruiter for job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya.sharma@example.com\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"linkedinProfile\": \"https://www.linkedin.com/in/priya-sharma\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/recruiter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "recruiter"
+              ]
+            },
+            "description": "Creates a recruiter for an existing job.\n\nEndpoint: `POST /api/jobs/{jobId}/recruiter`\n\nRequired body fields: `name`, `email`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get recruiter for job",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/recruiter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "recruiter"
+              ]
+            },
+            "description": "Retrieves recruiter details for a specific job.\n\nEndpoint: `GET /api/jobs/{jobId}/recruiter`."
+          },
+          "response": []
+        },
+        {
+          "name": "Update recruiter for job",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya.sharma@recruiting.example.com\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"linkedinProfile\": \"https://www.linkedin.com/in/priya-sharma\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/recruiter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "recruiter"
+              ]
+            },
+            "description": "Updates recruiter details for a specific job.\n\nEndpoint: `PUT /api/jobs/{jobId}/recruiter`\n\nRequired body fields: `name`, `email`."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete recruiter for job",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/recruiter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "recruiter"
+              ]
+            },
+            "description": "Deletes recruiter details for a specific job.\n\nEndpoint: `DELETE /api/jobs/{jobId}/recruiter`."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}

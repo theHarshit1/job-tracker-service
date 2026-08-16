@@ -4,6 +4,7 @@ import com.example.jobtrackerservice.dto.request.CreateJobRequest;
 import com.example.jobtrackerservice.dto.request.UpdateJobRequest;
 import com.example.jobtrackerservice.dto.request.UpdateJobStatusRequest;
 import com.example.jobtrackerservice.dto.response.ApiResponse;
+import com.example.jobtrackerservice.dto.response.JobDetailsResponse;
 import com.example.jobtrackerservice.dto.response.JobResponse;
 import com.example.jobtrackerservice.service.JobService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -54,6 +55,17 @@ public class JobController {
         return ResponseEntity.ok(ApiResponse.<JobResponse>builder()
                 .success(true)
                 .message("Job retrieved successfully")
+                .data(response)
+                .build());
+    }
+
+    @GetMapping("/{id}/details")
+    @Operation(summary = "Get job details", description = "Retrieves complete job details including recruiter and interview schedules")
+    public ResponseEntity<ApiResponse<JobDetailsResponse>> getJobDetails(@PathVariable Long id) {
+        JobDetailsResponse response = jobService.getJobDetails(id);
+        return ResponseEntity.ok(ApiResponse.<JobDetailsResponse>builder()
+                .success(true)
+                .message("Job details retrieved successfully")
                 .data(response)
                 .build());
     }

@@ -1,0 +1,227 @@
+{
+  "info": {
+    "_postman_id": "c46eb7f6-e222-4d57-bc93-85ee4c998a0f",
+    "name": "Job Tracker Service - Job APIs",
+    "description": "Import this collection into Postman to call the JobController endpoints. Set `baseUrl` and `jobId` in the collection variables as needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Create job application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Backend Engineer\",\n  \"source\": \"LinkedIn\",\n  \"status\": \"APPLIED\",\n  \"appliedDate\": \"2026-06-20\",\n  \"location\": \"Bengaluru, India\",\n  \"salaryMin\": 1800000,\n  \"salaryMax\": 2600000,\n  \"currency\": \"INR\",\n  \"notes\": \"Applied through recruiter referral.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            },
+            "description": "Creates a new job application.\n\nEndpoint: `POST /api/jobs`\n\nRequired body fields: `company`, `role`, `status`, `appliedDate`.\n\nValid `status` values: `APPLIED`, `SCREENING`, `INTERVIEW`, `OFFER`, `REJECTED`.\n\nValid `currency` values: `INR`, `USD`, `EUR`, `GBP`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('jobId', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get all job applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            },
+            "description": "Retrieves all job applications.\n\nEndpoint: `GET /api/jobs`."
+          },
+          "response": []
+        },
+        {
+          "name": "Get job application by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Retrieves a specific job application by ID.\n\nEndpoint: `GET /api/jobs/{id}`."
+          },
+          "response": []
+        },
+        {
+          "name": "Get job details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/details",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "details"
+              ]
+            },
+            "description": "Retrieves complete job details including recruiter and interview schedules.\n\nEndpoint: `GET /api/jobs/{id}/details`."
+          },
+          "response": []
+        },
+        {
+          "name": "Update job application",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Senior Backend Engineer\",\n  \"source\": \"LinkedIn\",\n  \"status\": \"INTERVIEW\",\n  \"appliedDate\": \"2026-06-20\",\n  \"location\": \"Remote\",\n  \"salaryMin\": 2200000,\n  \"salaryMax\": 3000000,\n  \"currency\": \"INR\",\n  \"notes\": \"Moved to interview stage.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Updates all fields of a job application.\n\nEndpoint: `PUT /api/jobs/{id}`\n\nRequired body fields: `company`, `role`, `status`, `appliedDate`.\n\nValid `status` values: `APPLIED`, `SCREENING`, `INTERVIEW`, `OFFER`, `REJECTED`.\n\nValid `currency` values: `INR`, `USD`, `EUR`, `GBP`."
+          },
+          "response": []
+        },
+        {
+          "name": "Update job application status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SCREENING\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}",
+                "status"
+              ]
+            },
+            "description": "Updates only the status of a job application.\n\nEndpoint: `PATCH /api/jobs/{id}/status`\n\nRequired body field: `status`.\n\nValid `status` values: `APPLIED`, `SCREENING`, `INTERVIEW`, `OFFER`, `REJECTED`."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete job application",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Deletes a job application.\n\nEndpoint: `DELETE /api/jobs/{id}`."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
